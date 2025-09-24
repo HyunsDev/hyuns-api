@@ -1,5 +1,6 @@
 ignoredBuiltDependencies:
   - '@prisma/client'
+  - bcrypt
 
 onlyBuiltDependencies:
   - '@nestjs/core'

@@ -7,11 +7,6 @@ export class AppController {
 
   @Get()
   listUsers() {
-    return this.appService.getUsers();
-  }
-
-  @Get('create')
-  createUser() {
-    return this.appService.createUser(new Date().toISOString(), 'Test User');
+    return this.appService.hello();
   }
 }
