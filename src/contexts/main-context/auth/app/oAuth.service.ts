@@ -4,7 +4,7 @@ import { AuthService } from './auth.service';
 import { GoogleOAuthService } from './googleOAuth.service';
 import { TokenService } from './token.service';
 import { PrismaService } from 'src/prisma/prisma.service';
-import { OAuth, Prisma, User } from '@prisma/client';
+import { Prisma, User } from '@prisma/client';
 
 type OAuthProvider = 'google';
 export type OAuthProfile = {

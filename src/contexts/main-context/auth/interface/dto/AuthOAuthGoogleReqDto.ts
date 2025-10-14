@@ -1,6 +1,6 @@
 import { IsString } from 'class-validator';
 
-export class OAuthGoogleDto {
+export class AuthOAuthGoogleReqDto {
   @IsString()
   readonly code: string;
 

@@ -1,8 +1,4 @@
-import {
-  BadRequestException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 
 import { TokenService } from './token.service';
 import { PrismaService } from 'src/prisma/prisma.service';
@@ -45,23 +41,5 @@ export class AuthService {
         throw e;
       }
     }
-  }
-
-  async issueToken(userId: string) {
-    const user = await this.getUserById(userId);
-    if (!user) {
-      throw new NotFoundException({
-        code: 'USER_NOT_FOUND',
-        message: 'User not found',
-        statusCode: 404,
-      });
-    }
-
-    const userToken = await this.tokenService.generateUserToken(user.id, {
-      ip: '',
-      userAgent: 'ADMIN_ISSUED_TOKEN',
-    });
-
-    return userToken;
   }
 }
